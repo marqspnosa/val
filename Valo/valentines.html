@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Pacifico', cursive;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Backgrounds */
+#page1 { display: flex; background: #ffccd5; color: #9b0a3d; }
+#page2 { background: linear-gradient(to right, #ff758f, #ffb3c6); color: white; }
+#page3 { background: linear-gradient(to right, #ff4d6d, #c9184a); color: white; }
+#page4 { background: linear-gradient(to right, #ff8fa3, #ff4d6d); color: white; }
+#page5 { background: linear-gradient(to bottom right, #ff1744, #c51162); color: white; }
+
+/* Heart animation */
+.heart {
+  font-size: 6rem;
+  animation: beat 1s infinite alternate ease-in-out;
+}
+
+@keyframes beat {
+  from { transform: scale(1); }
+  to { transform: scale(1.3); }
+}
+
+h1 {
+  font-size: 3rem;
+  margin: 20px 0;
+}
+
+/* Images */
+.photo {
+  width: 65%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  margin: 25px 0;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 65%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 25px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+}
+
+/* Quotes */
+.quote {
+  font-size: 1.8rem;
+  max-width: 700px;
+  margin: 20px;
+}
+
+/* Buttons */
+button {
+  margin: 15px;
+  padding: 15px 40px;
+  font-size: 20px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: Arial, sans-serif;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Proposal buttons */
+.yesBtn {
+  background-color: white;
+  color: #c51162;
+}
+
+.noBtn {
+  background-color: #333;
+  color: white;
+  position: relative;
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: absolute;
+  font-size: 25px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <div class="heart">❤️</div>
+  <h1>Happy Valentine’s Day</h1>
+  <button onclick="showPage(2)">Next 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="heart">❤️</div>
+  <h1>Our Memories 💖</h1>
+
+  <div class="gallery">
+    <img src="images/pic1.jpg">
+    <img src="images/pic2.jpg">
+    <img src="images/pic3.jpg">
+    <img src="images/pic4.jpg">
+  </div>
+
+  <button onclick="showPage(3)">Next 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="heart">❤️</div>
+  <h1>Love Quotes 💕</h1>
+
+  <div class="quote">Even if I lose ELO, I still win if you’re my Valentine. </div>
+  <div class="quote">Just know I’d pick you over Jett a million times.</div>
+  <div class="quote">You are my today and all of my tomorrows.</div>
+
+  <button onclick="showPage(4)">Next 👀</button>
+</div>
+
+
+<div class="page" id="page4">
+  <div class="heart">❤️</div>
+  <h1>One more question before we continue... 👀</h1>
+
+  <p style="font-family: Arial; font-size: 1.5rem; margin-top: 20px;">
+    Are you ready? 💕
+  </p>
+
+  <button onclick="showPage(5)">I'm Ready ❤️</button>
+</div>
+
+
+<div class="page" id="page5">
+  <div class="heart">❤️</div>
+  <h1 style="font-size: 3.5rem;">Will You Be My Valentine?</h1>
+
+  <div style="margin-top: 40px;">
+    <button class="yesBtn" onclick="sayYes()">YES 💖</button>
+    <button class="noBtn" id="noBtn" onmouseover="moveNo()">NO 😢</button>
+  </div>
+
+  <h2 id="response" style="margin-top: 40px;"></h2>
+</div>
+
+<script>
+
+function showPage(pageNumber) {
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById("page" + i).style.display = "none";
+  }
+  document.getElementById("page" + pageNumber).style.display = "flex";
+
+  if (pageNumber === 5) {
+    setInterval(createHeart, 300);
+  }
+}
+
+function sayYes() {
+  document.getElementById("response").innerHTML =
+    "Tara mag date na tayo sa valo💕";
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+</script>
+
+</body>
+</html>
